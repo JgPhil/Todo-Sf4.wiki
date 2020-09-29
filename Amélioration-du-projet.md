@@ -4,6 +4,15 @@ Des améliorations ont été apportées au projet initial.
 
 ## Correction d'anomalies
 
+
+### Montée de version majeure de Symfony
+
+La première anomalie que nous avons corrigé est l’obsolescence du framework Symfony .
+Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'est plus maintenue, en terme de mises à jour, comme nous pouvons le voir sur la capture suivante montrant la roadmap Symfony.
+<img>Image de la roadmap </img>
+Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas. 
+Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas encore LTS et peut donc contenir des bugs.
+
 ### Une tâche doit être rattachée à un utilisateur
 
 Initialement, lors de la création d'une tâche, cette dernière n'était pas rattachée à l'utilisateur qui l'a créée.
@@ -16,40 +25,33 @@ Enfin, a la modification d'une tâche, il n'est pas possible de changer l'utilis
 
 ### Ajout / edition Utilisateur : choix d'un role admin / user
 
-Par défaut, il n'y avait pas de gestion des rôles pour utilisateurs sur le projet.
+Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs sur le projet.
 
-Pour corriger cela, nous avons implémenté deux rôles `ROLE_ADMIN` et `ROLE_USER` pour gérer les utilisateurs de l'application.
+Pour corriger cela, nous avons implémenté deux rôles `ROLE_ADMIN` et `ROLE_USER` .
 
-A la création d'un nouvel utilisateur, il est automatiquement demandé de choisir entre le role administrateur et le role utilisateur. A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.
-
-
-### Montée de version majeure de Symfony
-
-La 3ème et dernière anomalie que nous avons corrigé est l’obsolescence du framework Symfony.
-Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'est plus maintenue, en terme de mises à jour, comme nous pouvons le voir sur la capture suivante montrant la roadmap Symfony.
-<img>Image de la roadmap </img>
-
-
-Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS (Long Time Support) la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas LTS et peut donc contenir des bugs.
+Dorénavant, lors de la création d'un utilisateur, le formulaire dédié propose le choix entre les rôles administrateur et utilisateur. 
+A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.
 
 
 ## Nouvelles fonctionnalités
 
 Pour améliorer l'application existante, nous avons aussi mis en place de nouvelles fonctionnalités.
 
-### Gestion des autorisations par rapport aux roles
+### Gestion des autorisations par rapport aux rôles
 
-Nous avons restreins l'accès à la gestion des utilisateurs seulement aux utilisateurs ayant le role administrateur. Tous les autres utilisateurs tentant d'accéder à ce type de page seront redirigés vers la page d'accueil avec un message d'erreur. Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du menu utilisateurs dans la navbar pour les utilisateurs non concernés.
+Nous avons restreint l'accès à la page de gestion des utilisateurs aux utilisateurs ayant le rôle administrateur. 
+Tous les autres utilisateurs tentant d'accéder à ce type de page seront redirigés vers la page d'accueil avec un message d'erreur. 
+Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du menu utilisateurs dans la navbar pour les utilisateurs non concernés.
 
-Nous avons aussi permis la suppression des tâches seulement par les utilisateurs qui les ont créées. Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra rediriger vers la liste des tâches avec un message d'erreur. Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du bouton supprimer sur les tâches non concernées.
-
-Enfin, nous avons mis en place le système de voters symfony pour pouvoir nous permettre de gérer et de controler plus facilement les droits d'accès des utilisateurs à certaines pages de l'application (gestion utilisateur / suppression des tâches).
+Nous avons aussi restreint la modification et la suppression des tâches aux les utilisateurs qui les ont créées ou aux administrateurs.
+Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.
+Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression des bouton modifier et supprimer sur les tâches non modifiables.
 
 ### Implémentation de tests automatisés
 
 Nous avons aussi implémenté les tests automatisés (unitaires et fonctionnels) nous permettant d'assurer que l'application fonctionne correctement.
 
-Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le [rapport de couverture](http://) du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
+Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le rapport de couverture du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
 
 Enfin, nous avons mis en place des fixtures pour générer des données "neuves" pour l'application avant de lancer les tests.
 
@@ -59,44 +61,59 @@ Suite à la montée de version de Symfony et de PHP, le code et la performance d
 
 Grâce à la montée de version, nous avons d'ailleurs pu profité de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
 
-Nous avons aussi amélioré l'authentification en supprimant les méthodes "vides" `loginCheck()` et `logoutCheck()` par deux méthodes `login()` et `logout()` (toujours vide mais qui renvoit une exception).
+Nous avons aussi amélioré l'authentification en supprimant les méthodes "vides" `loginCheck()` et `logoutCheck()` par deux méthodes `login()` et `logout()` (toujours vide mais qui renvoient une exception).
 
 Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons aussi rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
 
-## Refacto design
+## Design
 
-Nous avons aussi modifié légèrement le design de l'application pour améliorer l'expérience utilisateur.
+Nous avons aussi apporté des modifications sur le design de l'application pour améliorer l'expérience utilisateur.
 
 ### Formulaires
 
-L'application initiale utilisait Bootstrap mais n'en profitait pas pour générer des formulaires avec un style Bootstrap.
-
-Dans le fichier `twig.yaml`, nous avons configuré un `form_theme` qui nous permet d'utiliser la librairie bootstrap pour générer le style des formulaires.
+Nous avons configuré un `form_theme` dans le fichier 'twig.yaml' qui nous permet d'utiliser la librairie bootstrap pour générer le style des formulaires.
 
 ### Vue liste des tâches
 
-La design des cartes dans la vue liste des tâches a été amélioré et des informations au niveau de chaque tâches ont été rajoutées (date et auteur).
+La design des cartes dans la vue liste des tâches a été amélioré.
+Des informations ont été rajoutées: date et auteur.
+Le contenu de la tâche est tronqué à 30 caractères.
+Deux boutons ont été rajoutés : Modifier et supprimer.
 
-### Mise en place de Webpack Encore
+### Vue Détail d'une tâche
 
-Nous avons aussi ajouté au projet Webpack Encore qui est un bundle symfony nous permettant de profiter de la gestion performante des assets de Webpack. Nous avons pu aussi minifier le code javascript et css en production pour gagner en performance.
+Dorénavant, lorsqu'on clique sur le titre d'une tâche, nous sommes redirigés vers la page de détail de cette dernière.
+Dans cette vue, nous pouvons lire tout le contenu de cette tâche, les deux boutons permettent d'accéder à la modification et suppression de la tâche, si l'utilisateur y est autorisé.
 
-Les tests Google réalisés lors de [notre audit](https:///wiki/Audits) nous permettent de montrer que c'était un choix judicieux.
+
 
 ## Ce qui peut être mis en place
 
 Parce qu'une application n'est jamais parfaite, nous avons pensé à quelques améliorations que nous pourrions mettre en place par la suite :
 
+
+### Le design
+
+Il serait judicieux de repenser le design complet du site pour améliorer l'expérience utilisateur.
+
+### Fonctionnalité d'enregistrement utilisateur
+
+Actuellement, seuls les administrateurs ont la possibilité de créer de nouveaux utilisateurs de l'application.
+Il est évident que pour qu'une application est un intérêt commercial, il doit être possible de s'inscrire et de se connecter.
+Dans cette optique, il serait nécessaire d'implémenter, toute la partie backend d'inscription avec validation par email, ainsi qu'une partie frontend avec le formulaire nécessaires.
+
+### Amélioration Suppression.
+
+Actuellement, lors de l'utilisation de la fonctionnalité de suppression d'une tâche, celle-ci est est effacée de façon définitive, physique.
+Il pourrait être plus intéressant de modifier ce comportement en mettant en place une suppression logique, en ajoutant par exemple un champ "visible" ou "deleted" sur l'entité "task" ayant pour type de donnée un datetime. 
+
 ### Intégration continue
 
-L'intégration continue simplifie le "pont" qu'il y a entre environnement de développement et environnement de production. Grâce à des outils (travis yml, gitlab ci...) et de bonnes configurations, il est simple d'implémenter de nouvelles fonctionnalités en environnement de développement pour ensuite les passer simplement en production sans pour autant rendre le site inaccessible aux visiteurs.
+L'intégration continue simplifie le "pont" qu'il y a entre environnement de développement et environnement de production. 
+Grâce à des outils (travis yml, gitlab ci...) et de bonnes configurations, il est simple d'implémenter de nouvelles fonctionnalités en environnement de développement pour ensuite les passer simplement en production sans pour autant rendre le site inaccessible aux visiteurs.
 
 ### Outils SensioLabs
 
 Pour surveiller encore un peu mieux notre application, il est possible d'utiliser les outils proposés par SensioLabs (payants) et notamment Symfony Insight qui exécute des controles quotidiens et continus du développement de l'application.
 
 Utiliser ce type d'outil permet de réduire sur le long terme la dette technique d'une application et de rendre la détection d'erreurs potentielles beaucoup plus efficace.
-
-### Repenser entièrement le design
-
-Enfin, il serait judicieux de pousser la refactorisation du design un peu plus loin pour se rapprocher d'applications concurrentes tel que [TodoMVC](http://todomvc.com/examples/vanillajs/)
