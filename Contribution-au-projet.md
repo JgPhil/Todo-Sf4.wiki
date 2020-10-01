@@ -41,7 +41,7 @@ Puis suivez les étapes d' [Installation du projet](https://github.com/JgPhil/To
 
 # # 5 Codez!
 
-!!! Veuillez noter que votre travail ** ne sera pas accepté ** s'il ne respecte pas les règles suivantes: - Respectez les normes PSR-1, PSR-2, PSR-12 du langage PHP.   
+!!! Veuillez noter que votre travail **ne sera pas accepté** s'il ne respecte pas les règles suivantes: - Respectez les normes PSR-1, PSR-2, PSR-12 du langage PHP.   
 Ces recommandations font partie des [normes de codage] (https://www.php-fig.org/) à respecter.   
 - Respecter les [bonnes pratiques de Symfony 4.4](https://symfony.com/doc/4.4/best_practices.html)   
 - Respecter la structure des fichiers mis en place ainsi que la logique de l'application.  
