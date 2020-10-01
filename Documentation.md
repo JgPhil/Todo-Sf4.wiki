@@ -203,11 +203,3 @@ access_control:
 ```
 
 Vous voyez qu'il est aussi possible de renseigner un role anonyme `IS_AUTHENTICATED_ANONYMOUSLY` qui permet de donner l'accès anonymement (non connecté) à la route de connexion `login`.
-
-
-***
-
-
-Cette documentation du système d'authentification de l'application a été revu dans son ensemble.  
-
-Si vous souhaitez revenir à la page d'accueil du wiki veuillez cliquez [sur ce lien](https://github.com/JgPhil/Todo-Sf4/wiki)
