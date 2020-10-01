@@ -117,3 +117,6 @@ Grâce à des outils (travis yml, gitlab ci...) et de bonnes configurations, il 
 Pour surveiller encore un peu mieux notre application, il est possible d'utiliser les outils proposés par SensioLabs (payants) et notamment Symfony Insight qui exécute des controles quotidiens et continus du développement de l'application.
 
 Utiliser ce type d'outil permet de réduire sur le long terme la dette technique d'une application et de rendre la détection d'erreurs potentielles beaucoup plus efficace.
+
+
+Pour revenir au menu principal du wiki, cliquez https://github.com/JgPhil/Todo-Sf4/wiki
