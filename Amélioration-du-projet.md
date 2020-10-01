@@ -119,4 +119,4 @@ Pour surveiller encore un peu mieux notre application, il est possible d'utilise
 Utiliser ce type d'outil permet de réduire sur le long terme la dette technique d'une application et de rendre la détection d'erreurs potentielles beaucoup plus efficace.
 
 
-Pour revenir au menu principal du wiki, cliquez https://github.com/JgPhil/Todo-Sf4/wiki
+Pour revenir au menu principal du wiki, cliquez [ici](https://github.com/JgPhil/Todo-Sf4/wiki)
