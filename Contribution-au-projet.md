@@ -53,13 +53,13 @@ Ces recommandations font partie des [normes de codage] (https://www.php-fig.org/
 - Vos vues devront etre dans un sous-dossier correspondant au controller associé à la route dans le dossier templates.
 - Vos fichiers CSS, JS devront être dans fichiers indépendants des vues dans le dossier \public
  
-# # 6 Exécutez les tests
+# # 7 Exécutez les tests
 
 Dernière chose avant de soumettre votre travail, veuillez vérifier que votre code ne casse pas notre application. Pour vérifier, exécutez PHPUnit:  
 `./bin/phpunit`  
 Si les tests vous montrent des erreurs, veuillez les corriger.  
 
-# # 7 Soumettre une pull request
+# # 8 Soumettre une pull request
 
 Pour pouvoir soumettre une pull request, assurez-vous d'avoir bien suivi l'étape 4 et d'avoir envoyé vos modifications locales à notre référentiel, via votre branche de développement.    
 Ensuite, allez dans la section Pull Requests de notre projet et créez votre pull request.    
