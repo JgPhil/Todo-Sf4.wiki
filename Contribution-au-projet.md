@@ -24,7 +24,7 @@ En avant pour la suite!
 
 [Créez une nouvelle issue](https://github.com/JgPhil/Todo-Sf4/issues/new).   
 Assurez-vous de suivre ces quelques règles:  
-- Catégoriser votre issue (bug, question, nouvelle fonctionnalité ...)  
+- Catégoriser votre issue (bug, question, nouvelle fonctionnalité ...)  en utilisant les labels dans la sidebar.
 - Soyez aussi précis et concis que possible dans la description de l'issue.  
 
 # # 3 Cloner le projet
@@ -39,7 +39,7 @@ Puis suivez les étapes d' [Installation du projet](https://github.com/JgPhil/To
  Pour créer une branche, faites, à la racine du projet:   
 ` text git checkout -b <branch-name> git push -u origin <branch-name> `  
 
-# # 5 Codons!
+# # 5 Codez!
 
 !!! Veuillez noter que votre travail ** ne sera pas accepté ** s'il ne respecte pas les règles suivantes: - Respectez les normes PSR-1, PSR-2, PSR-12 du langage PHP.   
 Ces recommandations font partie des [normes de codage] (https://www.php-fig.org/) à respecter.   
