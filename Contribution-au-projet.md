@@ -22,7 +22,7 @@ En avant pour la suite!
 
 # # 2 Créer une issue
 
-Accédez aux [issues du projet](https://github.com/JgPhil/Todo-Sf4/issues) et créez une nouvelle issue.   
+[Créez une nouvelle issue](https://github.com/JgPhil/Todo-Sf4/issues/new).   
 Assurez-vous de suivre ces quelques règles:  
 - Catégoriser votre issue (bug, question, nouvelle fonctionnalité ...)  
 - Soyez aussi précis et concis que possible dans la description de l'issue.  
