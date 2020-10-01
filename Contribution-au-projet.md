@@ -25,14 +25,14 @@ En avant pour la suite!
 Accédez aux [issues du projet](https://github.com/JgPhil/Todo-Sf4/issues) et créez une nouvelle issue.   
 Assurez-vous de suivre ces quelques règles:  
 - Catégoriser votre issue (bug, question, nouvelle fonctionnalité ...)  
-- Soyez aussi précis et concis que possible dans la description du problème.  
+- Soyez aussi précis et concis que possible dans la description de l'issue.  
 
 # # 3 Cloner le projet
 
 La troisième étape consiste à cloner notre projet sur votre espace de travail local en effectuant la commande suivante:  
 `git clone https://github.com/JgPhil/Todo-Sf4`  
  
-Puis suivez les étapes de [Configuration du projet](https://github.com/JgPhil/Todo-Sf4/blob/master/README.md).  
+Puis suivez les étapes d' [Installation du projet](https://github.com/JgPhil/Todo-Sf4/blob/master/README.md).  
 
 # # 4 Créer une branche
 
@@ -41,10 +41,17 @@ Puis suivez les étapes de [Configuration du projet](https://github.com/JgPhil/T
 
 # # 5 Codons!
 
-Développez ce que vous voulez mettre en place. Veuillez noter que votre travail ** ne sera pas accepté ** s'il ne respecte pas les règles suivantes: - Respectez les normes PSR-1, PSR-2, PSR-12 du langage PHP.   
+!!! Veuillez noter que votre travail ** ne sera pas accepté ** s'il ne respecte pas les règles suivantes: - Respectez les normes PSR-1, PSR-2, PSR-12 du langage PHP.   
 Ces recommandations font partie des [normes de codage] (https://www.php-fig.org/) à respecter.   
-- Respecter les [bonnes pratiques de Symfony 4.4](https://symfony.com/doc/4.4/best_practices.html)  
+- Respecter les [bonnes pratiques de Symfony 4.4](https://symfony.com/doc/4.4/best_practices.html)   
 - Respecter la structure des fichiers mis en place ainsi que la logique de l'application.  
+- Toute installation de bundle externe doit se faire avec **[Composer](https://getcomposer.org/)**  
+
+# # 6 Architecture de fichier
+
+- Vous respecterez l'architecture de symfony 4.4 pour vos fichiers PHP ( src\Controller ... )
+- Vos vues devront etre dans un sous-dossier correspondant au controller associé à la route dans le dossier templates.
+- Vos fichiers CSS, JS devront être dans fichiers indépendants des vues dans le dossier \public
  
 # # 6 Exécutez les tests
 
