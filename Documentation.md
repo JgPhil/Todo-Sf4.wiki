@@ -4,9 +4,10 @@ Cette documentation vous explique comment l'implémentation de l'authentificatio
 
 ## Construction de l'entité User
 
-La construction de l'entité "User" est la première étape à prendre en compte dans la création d'une authentification. L'entité User de Symfony définit la structure de notre utilisateur et contient les attributs (username, password, role etc...) qui seront utilisés dans le formulaire de connexion et dans les controllers.
+La construction de l'entité "User" est la première étape à prendre en compte dans la création d'une authentification.  
+L'entité User de Symfony définit la structure de notre utilisateur et contient les propriétés (username, password, role etc...) qui seront utilisées dans le formulaire de connexion et dans les controllers.
 
-On crée l'entité "User" en passant par le terminal et la console suivante :
+On crée l'entité "User" en passant par le terminal avec la console suivante :
 
 ```text
 ~ php bin/console make:entity
@@ -82,7 +83,7 @@ Le fichier de configuration du composant security de Symfony se trouve dans le f
 
 ### Security.yaml - Le provider
 
-Le provider de Symfony permet de définir d'où viennent les utilisateurs de l'application. Il permet d'indiquer à Symfony l'objet User et la propriété utilisé pour l'authentification.
+Le provider de Symfony permet de déclarer d'où viennent les utilisateurs de l'application. Il permet d'indiquer au framework quel entité et quelle propriété seront utilisées pour l'authentification.
 
 Il est donc nécessaire d'indiquer ces informations dans le fichier de configuration.  
 Dans notre cas, ce sera la propriété ` username ` dans l'entité ` User `:
@@ -96,7 +97,7 @@ providers:
 ```
 
 
-Dans notre application nous avons choisi d'utiliser une entity Symfony pour implémenter l'authentification. Cela nous permet d'utiliser la structure de notre entity User et d'avoir une liaison directe avec la base de données. De cette manière, nous irons chercher les utilisateurs directement en base de données avec l'aide du composant Entity.
+Dans notre application nous avons choisi d'utiliser une entité pour implémenter l'authentification. Cela nous permet d'utiliser la structure de notre entité User et d'avoir une liaison directe avec la base de données avec l'ORM(Object Relational Mapper) Doctrine. De cette manière, nous irons chercher les utilisateurs directement en base de données.
 
 Il est aussi possible de choisir entre plusieurs options de configuration comme par exemple `users_in_memory` qui permet de rentrer les informations utilisateurs directement dans le fichier `security.yaml`.
 
@@ -111,26 +112,28 @@ encoders:
 	App\Entity\User: bcrypt
 ```
 
-Nous devons ici déclarer quelle entité est concernée par l'authentification et la nommer en suivant son namespace Dans notre cas ce sera `App\Entity\User`. L'option `bcrypt` concerne le type d'encodage choisi pour crypter les mots de passe.
+Nous devons ici déclarer quelle entité est concernée par l'authentification et la nommer en suivant son namespace.  
+Dans notre cas ce sera `App\Entity\User`. L'option `bcrypt` concerne le type d'encodage choisi pour crypter les mots de passe.
 
 
 ### Security.yaml - Le firewall
 
-Le partie firewall consiste à définir les règles d'authentification utilisées sur l'application.   
+Le partie firewall consiste à définir les paramètres généraux d'authentification de l'application.   
 La configuration du firewall permet de:  
-- Restreindre les accès de l'application suivant des schémas.  
+- Définir des règles d'accès aux ressources suivant des schémas en fonction de l'environnement de travail.  
 - Définir la marche à suivre en terme de méthodes de connexion et de déconnexion.
 
-La première partie de la configuration du firewall permet de définir les sources de l'application ignorés par le pare feu de Symfony. Par exemple, nous ne voulons pas appliquer de vérification sur les assets de l'application. Par conséquent, nous allons écrire le code suivant :
+ Par exemple, nous ne voulons pas appliquer de vérification sur les assets de l'application en développement. Par conséquent, nous allons écrire le code suivant :
 
 ```text
 dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
 ```
-
-Dans la partie `pattern`, nous déclarons grâce à une expression régulière qui cible les assets de l'application,que le pare-feu de Symfony  doit laisser l'accès aux ressources grâce  à la clé `security: false`.  
-Il débloque aussi l'accès à tous les outils de développement utilisés par Symfony. Une fois en production (`APP_ENV=prod`), cette partie du firewall n'est plus prise en compte.
+Nous créons d'abord une clé `dev:`
+Dans la partie `pattern`, nous déclarons grâce à une expression régulière qui cible les assets de l'application,que le pare-feu de Symfony  doit laisser l'accès aux ressources grâce à la clé `security: false`.  
+Il débloque aussi l'accès à tous les outils de développement utilisés par Symfony.  
+Une fois en production (`APP_ENV=prod`), cette partie du firewall n'est plus prise en compte.
 
 La partie `main` du firewall définit le comportement du pare-feu pour tous le site.
 
@@ -149,12 +152,13 @@ La partie `main` du firewall définit le comportement du pare-feu pour tous le s
             
 ```
 
-La clé `anonymous` indique que le pare-feu est accessible et doit être activé quand nous ne sommes pas connectés (c'est à dire en mode "anonyme").
+La clé `anonymous` indique que le pare-feu autorise l'accès aux utilisateurs anonymes (non connectés).
 
-Le `pattern` à indiquer ici est beaucoup moins restrictif puisque l'on englobe toutes les routes / urls. On verra par la suite comment ne pas prendre en compte certaines urls dans le pare-feu via la clé `access_control`.
+Le `pattern: ^/` indiqué ici est permet l'accès à toutes les Url.  
+Nous verrons dans le prochain chapitre comment filtrer certaines urls dans le pare-feu via la clé `access_control`.
 
 La 3ème clé de configuration de la partie `main` est le fournisseur d'authentification.  
- Il permet de configurer la route utilisé pour se connecter. Il existe plusieurs types de fournisseur d'authentification que vous pouvez [consulter ici](https://symfony.com/doc/4.4/security/auth_providers.html).
+ Il permet de configurer la route utilisée pour l'authentification. Il existe plusieurs types de fournisseur d'authentification que vous pouvez [consulter ici](https://symfony.com/doc/4.4/security/auth_providers.html).
 
 Dans notre application nous allons utiliser `form_login`, c'est à dire que nous allons utiliser un formulaire d'authentification pour se connecter. Nous devons définir les deux paramètres suivants:  
 - Le chemin vers le formulaire `login_path: login`
@@ -176,14 +180,15 @@ logout:
 
 On définit la route associée à la déconnexion de l'utilisateur, via la clé `path`. Il faudra donc ajouter dans le `UserController` une route pour la déconnexion .
 
-On pourra définir aussi, si ca n'a pas été fait dans le controlleur, une clé `target` qui permet de rediriger l'utilisateur déconnecté vers une route spécifique. Nous avons choisi de rediriger vers la page d'accueil.
+On pourra définir aussi une clé `target` qui permet de rediriger l'utilisateur déconnecté vers une route spécifique. Nous avons choisi de le rediriger vers la page d'accueil.
 
 ### Security.yaml - Access control
 
-Grâce à cette partie du fichier security.yaml, nous allons pouvoir définir précisément quelles routes sont accessibles à quelles utilisateurs en fonction de leur rôl(ROLE_USER, ROLE_ADMIN...). Les paramètres à renseigner sont les suivants:
+Dans cette section du fichier security.yaml,  nous allons parler de l'**authorisation** des utilisateurs.  
+Nous allons définir précisément quelles routes sont accessibles à quelles utilisateurs en fonction de leur rôle(ROLE_USER, ROLE_ADMIN...). Les paramètres à renseigner sont les suivants:
 
--   Un chemin d'accès à la page (route) : `path`
--   Le rôle minimum de l'utilisateur pour accéder à cette page
+-   La route que l'on souhaite configurer  : `path`
+-   Le rôle minimum de l'utilisateur pour accéder à cette page: `roles:`
 
 Pour l'exemple, voici l'`access_control` que nous avons mis en place pour l'application :
 
@@ -200,6 +205,9 @@ access_control:
 Vous voyez qu'il est aussi possible de renseigner un role anonyme `IS_AUTHENTICATED_ANONYMOUSLY` qui permet de donner l'accès anonymement (non connecté) à la route de connexion `login`.
 
 
-La documentation du système d'authentification de l'application a été revu dans son ensemble.  
+***
 
-Si vous souhaitez revenir à la page d'accueil du wiki cliquez [ici](https://github.com/JgPhil/Todo-Sf4/wiki)
+
+Cette documentation du système d'authentification de l'application a été revu dans son ensemble.  
+
+Si vous souhaitez revenir à la page d'accueil du wiki veuillez cliquez [sur ce lien](https://github.com/JgPhil/Todo-Sf4/wiki)
