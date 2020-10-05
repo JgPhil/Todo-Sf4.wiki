@@ -4,13 +4,15 @@ Dans cette partie de la documentation, nous allons lister la démarche d'amélio
  
 Les outils utilisés:  
 
-- Codacy: Pour vérifiez le style, la sécurité, la duplication et la complexité du code.  
+- Codacy & CodeClimate: Pour vérifiez le style, la sécurité, la duplication et la complexité du code.  
 - PHPUnit: Création de tests unitaires et fonctionnels, ainsi que génération d'un rapport de couveture de tests.
 
 ## Montée de version de Symfony  
 
 La première étape dans l’amélioration de l'application a été  de faire un upgrade du framework vers la version LTS la plus récente soit la version 4.4.  
 En effet, la version 3.1 n'étant plus mise à jour par les équipes de SensioLabs, le code possédait des probables failles de sécurité.  
+Il  aurait été possible de faire un upgrade 'mineur' vers la version 3.4 mais cette dernière sera aussi bientôt obsolète.  
+![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png) 
 
 ## Analyse qualité  
 
