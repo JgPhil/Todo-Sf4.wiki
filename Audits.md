@@ -5,7 +5,8 @@ Dans cette partie de la documentation, nous allons lister la démarche d'amélio
 Les outils utilisés:  
 
 - Codacy & CodeClimate: Pour vérifiez le style, la sécurité, la duplication et la complexité du code.  
-- PHPUnit: Création de tests unitaires et fonctionnels, ainsi que génération d'un rapport de couveture de tests.
+- PHPUnit: Création de tests unitaires et fonctionnels, ainsi que génération d'un rapport de couverture de tests.  
+- Une lecture de code.  
 
 ## Montée de version de Symfony  
 
@@ -25,6 +26,25 @@ Les éléments suivants ont été ignorés lors des analyses:
 ## PHPUnit
 
 Concernant PHPUnit, le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) comptabilise  35 tests pour un total de 63 assertions. Ce qui équivaut à un pourcentage de couvertur de code de plus de 86%.
+
+
+## Lecture de code  
+
+Une lecture de code a fait remonter les points à améliorer suivants:  
+- Ajouter des commentaires dans le code.  
+- Ajouter les méthodes HTTP dans les annotations des routes.  
+- Utiliser l'injection de dépendances plutôt que les appels du container de services.  
+- Création des formulaires avec le composant Forms de Symfony.  
+- Utilisation du même fichier pour les formulaires de création et de modification, avec des changements en fonction de la route appelée.  
+
+## Test manuel de l'application  
+
+Le test de l'application fait remonter les points suivants:  
+
+- Le bouton pour "Consulter la liste des tâches à effectuer" ne fonctionne pas.  
+- Il n'y a pas de liens dans la barre de navigation.  
+- Le lien du logo ne fonctionne pas.  
+- Il y a une erreur de chargement de Jquery.  
 
 
 
