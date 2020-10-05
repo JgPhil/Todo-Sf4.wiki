@@ -11,7 +11,7 @@ Les outils utilisés:
 
 La première étape dans l’amélioration de l'application a été  de faire un upgrade du framework vers la version LTS la plus récente soit la version 4.4.  
 En effet, la version 3.1 n'étant plus mise à jour par les équipes de SensioLabs, le code possédait des probables failles de sécurité.  
-Il  aurait été possible de faire un upgrade 'mineur' vers la version 3.4 mais cette dernière sera aussi bientôt obsolète.  
+Il  aurait été possible de faire un upgrade 'mineur' vers la version 3.4 mais cette dernière sera également bientôt obsolète.  
 ![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png) 
 
 ## Analyse qualité  
