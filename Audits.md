@@ -1,0 +1,29 @@
+# Audit de qualité du code & performance de l'application
+
+Dans cette partie de la documentation, nous allons lister la démarche d'amélioration de qualité et de performance de l'application.  
+Ces analyses ont été effectuées avec les outils suivants:  
+- Codacy: Pour vérifiez le style, la sécurité, la duplication et la complexité du code.  
+- PHPUnit: Création de tests unitaires et fonctionnels, ainsi que génération d'un rapport de couveture de tests.
+
+## Montée de version de Symfony  
+
+La première étape dans l’amélioration de l'application a été  de faire un upgrade du framework vers la version LTS la plus récente soit la version 4.4.  
+En effet, la version 3.1 n'étant plus mise à jour par les équipes de SensioLabs, le code possédait des probables failles de sécurité.  
+
+## Analyse qualité  
+
+Les analyses [Codacy](https://app.codacy.com/manual/JgPhil/Todo-Sf4/dashboard?branch=master) et [CodeClimate](https://codeclimate.com/github/JgPhil/Todo-Sf4) n'ont pas révélés de problèmes majeurs sur le code de l'application. Les deux outils ont attribués une note de 'A' sur la qualité de code.   
+Les éléments suivants ont été ignorés lors des analyses:  
+- le dossier `/config`  
+- le dossier `/public`  
+-  le dossier `/migrations`  
+
+## PHPUnit
+
+Concernant PHPUnit, le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) comptabilise  35 tests pour un total de 63 assertions. Ce qui équivaut à un pourcentage de couvertur de code de plus de 86%.
+
+
+
+
+
+
