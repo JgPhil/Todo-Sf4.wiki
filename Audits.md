@@ -1,7 +1,9 @@
 # Audit de qualité du code & performance de l'application
 
-Dans cette partie de la documentation, nous allons lister la démarche d'amélioration de qualité et de performance de l'application.  
-Ces analyses ont été effectuées avec les outils suivants:  
+Dans cette partie de la documentation, nous allons lister la démarche d'amélioration de qualité et de performance de l'application. 
+ 
+Les outils utilisés:  
+
 - Codacy: Pour vérifiez le style, la sécurité, la duplication et la complexité du code.  
 - PHPUnit: Création de tests unitaires et fonctionnels, ainsi que génération d'un rapport de couveture de tests.
 
