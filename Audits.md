@@ -47,16 +47,16 @@ Le test de l'application fait remonter les points suivants:
 - Il y a une erreur de chargement de Jquery.  
 
 
-##Test de performance
+## Test de performance
 
 Les tests de performance de l'application ont été réalisés à l'aide de l'outil blackfire.
-
 Les différentes routes testées sont:  
-- login:      /login  
-- homepage:   /  
-- task_list:  /tasks  
-- task_show:  /tasks/{id}/show  
-- users_list: /users  
+
+![routes testées avec blackfire ](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/blackfire_routes_list.png)  
+
+
+
+
 
 
 
