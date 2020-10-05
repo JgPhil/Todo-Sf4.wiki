@@ -50,9 +50,9 @@ Le test de l'application fait remonter les points suivants:
 ## Test de performance
 
 Les tests de performance de l'application ont été réalisés à l'aide de l'outil blackfire.
-Voici la liste des différentes routes testées:  
+Voici la liste des différentes routes testées avec les résultats:  
 ![routes testées avec blackfire ](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/blackfire_routes_list.png)  
-Ensuite les résultats:  
+La page de blackfire avec les différents profils:  
 ![routes testées avec blackfire 1](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_performance1.png)  
 ![routes testées avec blackfire 2](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_performance2.png)  
 
