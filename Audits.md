@@ -25,7 +25,7 @@ Les éléments suivants ont été ignorés lors des analyses:
 
 ## PHPUnit
 
-Concernant PHPUnit, le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) comptabilise  35 tests pour un total de 63 assertions. Ce qui équivaut à un pourcentage de couvertur de code de plus de 86%.
+Concernant PHPUnit, le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) comptabilise  35 tests pour un total de 63 assertions. Ce qui équivaut à un pourcentage de couverture de code de plus de 86%.
 
 
 ## Lecture de code  
