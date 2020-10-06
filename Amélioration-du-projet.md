@@ -52,7 +52,7 @@ Les modifications ont été réalisées côté backend mais aussi côté fronten
 
 Nous avons aussi implémenté les tests automatisés (unitaires et fonctionnels) nous permettant d'assurer que l'application fonctionne correctement.
 
-Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le rapport de couverture du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
+Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
 
 Enfin, nous avons mis en place des fixtures pour générer des données "neuves" pour l'application avant de lancer les tests.
 
