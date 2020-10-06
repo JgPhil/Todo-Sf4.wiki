@@ -12,6 +12,7 @@ Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'es
 <img>Image de la roadmap </img>
 Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas. 
 Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas encore LTS et peut donc contenir des bugs.
+![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png)
 
 ### Une tâche doit être rattachée à un utilisateur
 
