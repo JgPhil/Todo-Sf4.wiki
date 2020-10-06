@@ -18,9 +18,9 @@ Nous avons donc décidé d'effectuer une montée de version majeure de Symfony p
 
 Initialement, lors de la création d'une tâche, cette dernière n'était pas rattachée à l'utilisateur qui l'a créée.
 
-Nous avons donc modifié le code pour introduire une relation "ManyToOne" entre les tâches et les utilisateurs. Pour réaliser cela il a fallu modifier l'entité "Task" pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.
+Nous avons donc modifié le code pour introduire une relation "ManyToOne" entre les tâches et les utilisateurs. Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPhil/Todo-Sf4/blob/master/src/Entity/Task.php) pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.
 
-Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui existe en base de données. Des vérifications sont appliquées dans le code pour lier l'utilisateur anonyme avec les tâches qui n'ont pas d'utilisateur.
+Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui existe en base de données.  
 
 Enfin, a la modification d'une tâche, il n'est pas possible de changer l'utilisateur qui a initialement créé la tâche.
 
@@ -58,32 +58,30 @@ Enfin, nous avons mis en place des fixtures pour générer des données "neuves"
 
 ### Amélioration du code
 
-Suite à la montée de version de Symfony et de PHP, le code et la performance de ce dernier s'est amélioré. Vous pouvez le constater sur les [audits de performance réalisés](https://github.com/thomas-claireau/PHP-P8-Openclassrooms/wiki/Audits), surtout au niveau des résultats de l'audit Google.
+- Suite à la montée de version de Symfony et de PHP, le code et la performance de ce dernier s'est amélioré. Vous pouvez le constater sur les [audits de performance réalisés](https://github.com/JgPhil/Todo-Sf4/wiki/Audits).
 
-Grâce à la montée de version, nous avons d'ailleurs pu profité de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
+- Grâce à la montée de version, nous avons d'ailleurs pu profité de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
 
-Nous avons aussi amélioré l'authentification en supprimant les méthodes "vides" `loginCheck()` et `logoutCheck()` par deux méthodes `login()` et `logout()` (toujours vide mais qui renvoient une exception).
-
-Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons aussi rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
+- Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons aussi rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
 
 ## Design
 
-Nous avons aussi apporté des modifications sur le design de l'application pour améliorer l'expérience utilisateur.
+- Nous avons apporté des modifications mineures sur le design de l'application pour améliorer l'expérience utilisateur.
 
 ### Formulaires
 
-Nous avons configuré un `form_theme` dans le fichier 'twig.yaml' qui nous permet d'utiliser la librairie bootstrap pour générer le style des formulaires.
+- Nous avons défini un `form_themes` dans le fichier [twig.yaml](https://github.com/JgPhil/Todo-Sf4/blob/master/config/packages/twig.yaml) qui nous permet d'utiliser la librairie bootstrap pour générer le style des formulaires.
 
 ### Vue liste des tâches
 
-La design des cartes dans la vue liste des tâches a été amélioré.
-Des informations ont été rajoutées: date et auteur.
-Le contenu de la tâche est tronqué à 30 caractères.
-Deux boutons ont été rajoutés : Modifier et supprimer.
+- La design des cartes dans la vue liste des tâches a été amélioré.  
+- Des informations ont été rajoutées: date et auteur.  
+- Le contenu de la tâche est tronqué à 30 caractères.  
+- Deux boutons ont été rajoutés : Modifier et supprimer.  
 
 ### Vue Détail d'une tâche
 
-Dorénavant, lorsqu'on clique sur le titre d'une tâche, nous sommes redirigés vers la page de détail de cette dernière.
+- Dorénavant, lorsqu'on clique sur le titre d'une tâche, nous sommes redirigés vers la page de détail de cette dernière.
 Dans cette vue, nous pouvons lire tout le contenu de cette tâche, les deux boutons permettent d'accéder à la modification et suppression de la tâche, si l'utilisateur y est autorisé.
 
 
@@ -91,6 +89,7 @@ Dans cette vue, nous pouvons lire tout le contenu de cette tâche, les deux bout
 ## Ce qui peut être mis en place
 
 Parce qu'une application n'est jamais parfaite, nous avons pensé à quelques améliorations que nous pourrions mettre en place par la suite :
+
 
 
 ### Le design
