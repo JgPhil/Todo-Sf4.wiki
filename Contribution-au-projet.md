@@ -64,4 +64,4 @@ Si les tests vous montrent des erreurs, veuillez les corriger.
 
 Pour pouvoir soumettre une pull request, assurez-vous d'avoir bien suivi l'étape 4 et d'avoir envoyé vos modifications locales à notre référentiel, via votre branche de développement.    
 Ensuite, allez dans la section Pull Requests de notre projet et créez votre pull request.    
-Pour plus d'informations sur la méthode, vous pouvez accéder au [lien suivant] (https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull- demandes)  
+Pour plus d'informations sur la méthode, vous pouvez accéder au [lien suivant](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-demandes)  
