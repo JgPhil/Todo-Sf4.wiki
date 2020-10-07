@@ -25,7 +25,7 @@ Nous avons donc décidé d'effectuer une montée de version majeure de Symfony p
 ### Une tâche doit être rattachée à un utilisateur
 
 Initialement, lors de la création d'une tâche, cette dernière n'était pas rattachée à l'utilisateur qui l'a créée.  
-La table 'user' dans la base donnée était dans cet état:  
+Voici la table 'task' avant modification:
 
 ![task-table-before](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-before.png)  
 
