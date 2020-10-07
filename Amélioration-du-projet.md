@@ -112,7 +112,7 @@ Enfin, nous avons mis en place des fixtures pour générer des données "neuves"
 
 - Grâce à la montée de version, nous pouvons profiter de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
 
-- Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
+- Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons rajouté une documentation au niveau du code en suivant les réglementations et les standards de la [PHPDoc](https://github.com/php-fig/fig-standards/blob/master/proposed/phpdoc.md).
 
 ## Design
 
@@ -127,7 +127,7 @@ Enfin, nous avons mis en place des fixtures pour générer des données "neuves"
 - La design des cartes dans la vue liste des tâches a été amélioré.  
 - Des informations ont été rajoutées: date et auteur.  
 - Le contenu de la tâche est tronqué à 30 caractères.  
-- Deux boutons ont été rajoutés : Modifier et supprimer.  
+- Deux boutons ont été rajoutés : Modifier et supprimer avec des icônes explicites.  
 
 ### Vue Détail d'une tâche
 
@@ -152,10 +152,17 @@ Actuellement, seuls les administrateurs ont la possibilité de créer de nouveau
 Il est évident que pour qu'une application est un intérêt commercial, il doit être possible de s'inscrire et de se connecter.
 Dans cette optique, il serait nécessaire d'implémenter, toute la partie backend d'inscription avec validation par email, ainsi qu'une partie frontend avec le formulaire nécessaires.
 
-### Amélioration Suppression.
+### Fonctionnalités Suppression logique.
 
-Actuellement, lors de l'utilisation de la fonctionnalité de suppression d'une tâche, celle-ci est est effacée de façon définitive, physique.
-Il pourrait être plus intéressant de modifier ce comportement en mettant en place une suppression logique, en ajoutant par exemple un champ "visible" ou "deleted" sur l'entité "task" ayant pour type de donnée un datetime. 
+Actuellement, lors de l'utilisation de la fonctionnalité de suppression d'une tâche, celle-ci est est effacée de façon définitive, physique.  
+Il pourrait être plus intéressant de modifier ce comportement en mettant en place une suppression logique, en ajoutant par exemple un champ "visible" ou "deleted" sur l'entité "task" ayant pour type de donnée un datetime.  
+### Fonctionnalité sous-tâches
+
+L'implémentation d'une fonctionnalité "sous-tâches" permettrait de créer des tâches plus complètes et mieux organisées, en découpant des objectifs complexes en plusieurs segments. Coté front-end, cela pourrait également s'intégrer à une jauge d'avancement en % par exemple.
+
+### Fonctionnalité Rappels /Notifications
+
+L'intérêt de cette implémentation serait évidemment de pouvoir être notifié par l'application d'un état d'une tâche suivant certains paramètres.
 
 ### Intégration continue
 
