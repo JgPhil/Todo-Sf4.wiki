@@ -1,6 +1,6 @@
 # Documentation : comment fonctionne l'authentification des utilisateurs?
 
-Cette documentation vous explique comment l'implémentation de l'authentification a été faite sur l'application. Elle va vous montrer quels fichiers il faut modifier et pourquoi. Elle vous expliquera aussi comment s'opère l'authentification au travers du composant Security de Symfony.
+Cette documentation vous explique comment l'implémentation de l'authentification est faite sur l'application. Elle va vous montrer quels fichiers il faut modifier et pourquoi. Elle vous expliquera aussi comment s'opère l'authentification au travers du composant Security de Symfony.
 
 ## Construction de l'entité User
 
@@ -118,7 +118,7 @@ Dans notre cas ce sera `App\Entity\User`. L'option `bcrypt` concerne le type d'e
 
 ### Security.yaml - Le firewall
 
-Le partie firewall consiste à définir les paramètres généraux d'authentification de l'application.   
+Le partie firewall permet de définir les mécanismes généraux d'authentification utilisés pour chaque URL.   
 La configuration du firewall permet de:  
 - Définir des règles d'accès aux ressources suivant des schémas en fonction de l'environnement de travail.  
 - Définir la marche à suivre en terme de méthodes de connexion et de déconnexion.
