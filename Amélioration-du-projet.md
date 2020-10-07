@@ -1,8 +1,10 @@
 # Amélioration du projet
 
+
 Des améliorations ont été apportées au projet initial.
 
 ## Correction d'anomalies
+
 
 
 ### Montée de version majeure de Symfony
@@ -13,13 +15,16 @@ Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'es
 ![Image de la Roadmap Symfony](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/Symfony-Roadmap.png)  
 
 
+
 Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas.  
 
  
 ![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png)  
 
 
+
 Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas encore LTS et peut donc contenir des bugs.
+
 
 
 ### Une tâche doit être rattachée à un utilisateur
@@ -35,17 +40,21 @@ Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPh
 
 ![task-table-user-relation](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-user-relation.png)    
 
+
 Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs.
 
 ![user-table-before](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table-before.png)    
+
 
 Pour corriger cela, nous avons également modifié l'entité 'user' en y ajoutant un champ 'role'.  
 
 ![user-table](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table.png)    
 
+
 Les tâches existantes sont rattachées à un utilisateur anonyme qui est généré lors d'une migration en base de données.  
 
 ![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
+
  
 
 Note: Lors de la modification d'une tâche, il n'est pas possible de changer l'utilisateur qui a initialement créé la tâche.
@@ -55,7 +64,9 @@ Note: Lors de la modification d'une tâche, il n'est pas possible de changer l'u
 
 Dorénavant, lors de la création d'un utilisateur, le formulaire dédié propose le choix entre les rôles administrateur et utilisateur.  
 A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.  
+
 ![role-form](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/role-form.png)
+
 
 
 ## Nouvelles fonctionnalités
@@ -66,17 +77,26 @@ Pour améliorer l'application existante, nous avons aussi mis en place de nouvel
 
 Nous avons restreint l'accès à la page de gestion des utilisateurs aux utilisateurs ayant le rôle administrateur. 
 Tous les autres utilisateurs tentant d'accéder à ce type de page seront redirigés vers la page d'accueil avec un message d'erreur.  
+
 ![no-access](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/no-access.png)
 
+
 Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du menu utilisateurs dans la navbar pour les utilisateurs non concernés.  
+
 ![navbar-user](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/navbar-user.png)
+
 
 Nous avons aussi restreint la modification et la suppression des tâches aux les utilisateurs qui les ont créées ou aux administrateurs.  
 Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.  
+
 ![not-authorized](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/not-authorized.png)
 
+
 Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression des bouton modifier et supprimer sur les tâches non modifiables.  
+
 ![cards-btns](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/cards-btns.png)
+
+
 
 ### Implémentation de tests automatisés
 
