@@ -9,26 +9,49 @@ Des améliorations ont été apportées au projet initial.
 
 La première anomalie que nous avons corrigé est l’obsolescence du framework Symfony .
 Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'est plus maintenue, en terme de mises à jour, comme nous pouvons le voir sur la capture suivante montrant la roadmap Symfony.
-![Image de la Roadmap Symfony](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/Symfony-Roadmap.png)
-Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas. 
+
+![Image de la Roadmap Symfony](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/Symfony-Roadmap.png)  
+
+
+Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas.  
+
+ 
+![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png)  
+
+
 Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas encore LTS et peut donc contenir des bugs.
-![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png)
+
 
 ### Une tâche doit être rattachée à un utilisateur
 
-Initialement, lors de la création d'une tâche, cette dernière n'était pas rattachée à l'utilisateur qui l'a créée.
+Initialement, lors de la création d'une tâche, cette dernière n'était pas rattachée à l'utilisateur qui l'a créée.  
+La table 'user' dans la base donnée était dans cet état:  
 
-Nous avons donc modifié le code pour introduire une relation "ManyToOne" entre les tâches et les utilisateurs. Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPhil/Todo-Sf4/blob/master/src/Entity/Task.php) pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.
+![task-table-before](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-before.png)  
 
-Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui existe en base de données.  
 
-Enfin, a la modification d'une tâche, il n'est pas possible de changer l'utilisateur qui a initialement créé la tâche.
+Nous avons donc modifié le code pour introduire une relation "ManyToOne" entre les tâches et les utilisateurs.  
+Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPhil/Todo-Sf4/blob/master/src/Entity/Task.php) pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.  
 
-### Ajout / edition Utilisateur : choix d'un role admin / user
+![task-table-user-relation](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-user-relation.png)    
 
 Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs sur le projet.
 
-Pour corriger cela, nous avons implémenté deux rôles `ROLE_ADMIN` et `ROLE_USER` .
+![user-table-before](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table-before.png)    
+
+Pour corriger cela, nous avons également modifié l'entité 'user' en y ajoutant un champ 'role'.  
+
+![user-table](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table.png)    
+
+Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui est généré lors d'une migration en base de données.  
+
+![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
+ 
+
+Note: Lors de la modification d'une tâche, il n'est pas possible de changer l'utilisateur qui a initialement créé la tâche.
+
+### Ajout / edition Utilisateur : choix d'un role admin / user
+
 
 Dorénavant, lors de la création d'un utilisateur, le formulaire dédié propose le choix entre les rôles administrateur et utilisateur. 
 A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.
