@@ -35,7 +35,7 @@ Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPh
 
 ![task-table-user-relation](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-user-relation.png)    
 
-Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs sur le projet.
+Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs.
 
 ![user-table-before](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table-before.png)    
 
