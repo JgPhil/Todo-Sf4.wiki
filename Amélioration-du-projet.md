@@ -164,6 +164,10 @@ L'implémentation d'une fonctionnalité "sous-tâches" permettrait de créer des
 
 L'intérêt de cette implémentation serait évidemment de pouvoir être notifié par l'application d'un état d'une tâche suivant certains paramètres.
 
+### Fonctionnalité Images
+
+Cette fonctionnalité pourrait s'effectuer en créant une entité 'image' une relation avec la table 'task'.
+
 ### Intégration continue
 
 L'intégration continue simplifie le "pont" qu'il y a entre environnement de développement et environnement de production. 
