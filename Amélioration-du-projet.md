@@ -31,7 +31,7 @@ Voici la table 'task' avant modification:
 
 
 Nous avons donc modifié le code pour introduire une relation "ManyToOne" entre les tâches et les utilisateurs.  
-Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPhil/Todo-Sf4/blob/master/src/Entity/Task.php) pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur.  
+Pour réaliser cela il a fallu modifier l'entité [Task](https://github.com/JgPhil/Todo-Sf4/blob/master/src/Entity/Task.php) pour introduire cette nouvelle relation. De cette manière, chaque tâche est relié à un utilisateur avec la clé étrangère 'user_id'.  
 
 ![task-table-user-relation](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-user-relation.png)    
 
@@ -43,7 +43,7 @@ Pour corriger cela, nous avons également modifié l'entité 'user' en y ajoutan
 
 ![user-table](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table.png)    
 
-Les tâches déja créés sont, elles, rattachées à un utilisateur anonyme qui est généré lors d'une migration en base de données.  
+Les tâches existantes sont rattachées à un utilisateur anonyme qui est généré lors d'une migration en base de données.  
 
 ![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
  
