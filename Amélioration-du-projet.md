@@ -53,8 +53,9 @@ Note: Lors de la modification d'une tâche, il n'est pas possible de changer l'u
 ### Ajout / edition Utilisateur : choix d'un role admin / user
 
 
-Dorénavant, lors de la création d'un utilisateur, le formulaire dédié propose le choix entre les rôles administrateur et utilisateur. 
-A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.
+Dorénavant, lors de la création d'un utilisateur, le formulaire dédié propose le choix entre les rôles administrateur et utilisateur.  
+A l'édition d'un utilisateur, il est aussi possible de changer le rôle de ce dernier.  
+![role-form](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/role-form.png)
 
 
 ## Nouvelles fonctionnalités
@@ -64,12 +65,18 @@ Pour améliorer l'application existante, nous avons aussi mis en place de nouvel
 ### Gestion des autorisations par rapport aux rôles
 
 Nous avons restreint l'accès à la page de gestion des utilisateurs aux utilisateurs ayant le rôle administrateur. 
-Tous les autres utilisateurs tentant d'accéder à ce type de page seront redirigés vers la page d'accueil avec un message d'erreur. 
-Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du menu utilisateurs dans la navbar pour les utilisateurs non concernés.
+Tous les autres utilisateurs tentant d'accéder à ce type de page seront redirigés vers la page d'accueil avec un message d'erreur.  
+![no-access](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/no-access.png)
 
-Nous avons aussi restreint la modification et la suppression des tâches aux les utilisateurs qui les ont créées ou aux administrateurs.
-Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.
-Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression des bouton modifier et supprimer sur les tâches non modifiables.
+Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression du menu utilisateurs dans la navbar pour les utilisateurs non concernés.  
+![navbar-user](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/navbar-user.png)
+
+Nous avons aussi restreint la modification et la suppression des tâches aux les utilisateurs qui les ont créées ou aux administrateurs.  
+Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.  
+![not-authorized](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/not-authorized.png)
+
+Les modifications ont été réalisées côté backend mais aussi côté frontend avec la suppression des bouton modifier et supprimer sur les tâches non modifiables.  
+![cards-btns](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/cards-btns.png)
 
 ### Implémentation de tests automatisés
 
@@ -81,11 +88,11 @@ Enfin, nous avons mis en place des fixtures pour générer des données "neuves"
 
 ### Amélioration du code
 
-- Suite à la montée de version de Symfony et de PHP, le code et la performance de ce dernier s'est amélioré. Vous pouvez le constater sur les [audits de performance réalisés](https://github.com/JgPhil/Todo-Sf4/wiki/Audits).
+-  Vous pouvez le constater sur les [audits de performance réalisés](https://github.com/JgPhil/Todo-Sf4/wiki/Audits).
 
-- Grâce à la montée de version, nous avons d'ailleurs pu profité de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
+- Grâce à la montée de version, nous pouvons profiter de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
 
-- Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons aussi rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
+- Enfin, dans l'optique d'améliorer un peu plus l'application, nous avons rajouté une documentation au niveau du code en suivant les réglementations et les standards de la PHPDoc.
 
 ## Design
 
