@@ -9,7 +9,7 @@ Des améliorations ont été apportées au projet initial.
 
 La première anomalie que nous avons corrigé est l’obsolescence du framework Symfony .
 Lors de l'initialisation de l'application, nous étions en version 3.1. qui n'est plus maintenue, en terme de mises à jour, comme nous pouvons le voir sur la capture suivante montrant la roadmap Symfony.
-<img>Image de la roadmap </img>
+![Image de la Roadmap Symfony](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/Symfony-Roadmap.png)
 Nous n'avons pas souhaité rester sur une version 3.4 LTS(Long Time Support) , car sa date fin de maintenance arrive également à grands pas. 
 Nous avons donc décidé d'effectuer une montée de version majeure de Symfony pour passer de la version 3.1 à 4.4, soit la version LTS la plus récente. Nous n'avons pas voulu passer sur Symfony 5 car cette version n'est pas encore LTS et peut donc contenir des bugs.
 ![Symfony 3.4_release_status](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/SF_3.4_release_status.png)
