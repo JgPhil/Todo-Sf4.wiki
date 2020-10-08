@@ -7,13 +7,8 @@ Cette documentation vous explique comment l'implémentation de l'authentificatio
 La construction de l'entité "User" est la première étape à prendre en compte dans la création d'une authentification.  
 L'entité User de Symfony définit la structure de notre utilisateur et contient les propriétés (username, password, role etc...) qui seront utilisées dans le formulaire de connexion et dans les controllers.
 
-On crée l'entité "User" en passant par le terminal avec la console suivante :
 
-```text
-~ php bin/console make:entity
-```
-
-Néanmoins, l'entity User n'est pas une entité comme une autre, elle doit implémenter une interface : la UserInterface qui implémente certaines méthodes que le composant Security de Symfony utilise pour mettre en place le pare feu et le système d'authentification.  
+Néanmoins, l'entity User n'est pas une entité comme une autre, elle doit implémenter une interface : la UserInterface qui impose certaines méthodes que le composant Security de Symfony utilise pour mettre en place le pare feu et le système d'authentification.  
 Voici les méthodes à mettre en place obligatoirement :
 
 ```php
