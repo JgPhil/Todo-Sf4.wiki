@@ -47,11 +47,12 @@ Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs.
 
 
 Pour corriger cela, nous avons également modifié l'entité 'user' en y ajoutant un champ 'role'.  
+Nous profitons de cette migration pour créer un utilisateur 'anonym' ...
 
 ![user-table](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table.png)    
 
 
-Les tâches existantes sont rattachées à un utilisateur anonyme qui est généré lors d'une migration en base de données.  
+... auquel seront rattachées les tâches existantes.  
 
 ![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
 
@@ -87,7 +88,7 @@ Les modifications ont été réalisées côté backend mais aussi côté fronten
 
 
 Nous avons aussi restreint la modification et la suppression des tâches aux les utilisateurs qui les ont créées ou aux administrateurs.  
-Un utilisateur tentant de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.  
+Un utilisateur tentant de modifier ou de supprimer une tâche qu'il n'a pas créée se verra redirigé vers la liste des tâches avec un message d'erreur.  
 
 ![not-authorized](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/not-authorized.png)
 
@@ -100,15 +101,15 @@ Les modifications ont été réalisées côté backend mais aussi côté fronten
 
 ### Implémentation de tests automatisés
 
-Nous avons aussi implémenté les tests automatisés (unitaires et fonctionnels) nous permettant d'assurer que l'application fonctionne correctement.
+Nous avons aussi implémenté les tests automatisés (unitaires et fonctionnels) nous permettant de s'assurer que l'application fonctionne correctement.
 
-Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) du code nous indique que le taux de couverture est supérieur à 85%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
+Nous utilisons PHPUnit pour effectuer les tests unitaires et fonctionnels. Le [rapport de couverture](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/todolist_tests_coverage.png) du code nous indique que le taux de couverture est supérieur à 86%. Nous avons testé principalement les entités et les controlleurs, où sont situées en général toutes les fonctionnalités critiques de l'application.
 
 Enfin, nous avons mis en place des fixtures pour générer des données "neuves" pour l'application avant de lancer les tests.
 
 ### Amélioration du code
 
--  Vous pouvez le constater sur les [audits de performance réalisés](https://github.com/JgPhil/Todo-Sf4/wiki/Audits).
+-  Voici les [audits de performance réalisés](https://github.com/JgPhil/Todo-Sf4/wiki/Audits).
 
 - Grâce à la montée de version, nous pouvons profiter de l'autowiring permis par Symfony depuis la version 4 et qui permet une injection des bundles simplifié et performante.
 
@@ -138,7 +139,7 @@ Dans cette vue, nous pouvons lire tout le contenu de cette tâche, les deux bout
 
 ## Ce qui peut être mis en place
 
-Parce qu'une application n'est jamais parfaite, nous avons pensé à quelques améliorations que nous pourrions mettre en place par la suite :
+Nous avons pensé à quelques améliorations que nous pourrions mettre en place par la suite :
 
 
 
