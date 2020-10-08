@@ -47,12 +47,16 @@ Par défaut, il n'y avait pas de gestion des rôles pour les utilisateurs.
 
 
 Pour corriger cela, nous avons également modifié l'entité 'user' en y ajoutant un champ 'role'.  
-Nous profitons de cette migration pour créer un utilisateur 'anonym' ...
+Nous profitons de cette migration pour créer un utilisateur 'anonym'.  
+
+![migration3](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/migration3.png)    
+
+Voici le résultat:  
 
 ![user-table](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/user-table.png)    
 
 
-... auquel seront rattachées les tâches existantes.  
+Cet utilisateur anonyme va récupérer toutes les tâches existantes.  
 
 ![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
 
