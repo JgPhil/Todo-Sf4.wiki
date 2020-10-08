@@ -58,7 +58,7 @@ Voici le résultat:
 
 Cet utilisateur anonyme va récupérer toutes les tâches existantes.  
 
-![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-binded.png)   
+![task-table-anonym-binded](https://github.com/JgPhil/Todo-Sf4/blob/master/public/img/task-table-anonym-after.png)   
 
  
 
