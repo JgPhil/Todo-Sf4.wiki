@@ -6,7 +6,7 @@ Cette application est basée sur le frameword symfony 4.4 et est donc principale
 
 
 Pour contribuer au projet, il est essentiel de savoir utiliser Git et le client GitHub (le projet étant hébergé sur Github).   
-Pour en savoir plus sur Git, vous pouvez accéder à la [documentation officielle](https://git-scm.com/doc) ou à la [documentation proposée par GitHub](https://help.github.com/en/ github / using-git).  
+Pour en savoir plus sur Git, vous pouvez accéder à la [documentation officielle](https://git-scm.com/doc) ou à la [documentation proposée par GitHub](https://help.github.com/en/github/using-git).  
 Pour en savoir plus sur la plateforme d'hébergement GitHub la [documentation officielle](https://help.github.com/en)!   
 
 Pour contribuer à ce projet, vous devez respecter les étapes suivantes:
